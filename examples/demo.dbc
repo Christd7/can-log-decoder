@@ -1,0 +1,29 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: Engine Gearbox Brakes Dashboard
+
+BO_ 256 EngineData: 8 Engine
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|8000] "rpm"  Dashboard
+ SG_ CoolantTemp : 16|8@1+ (1,-40) [-40|215] "degC"  Dashboard
+ SG_ ThrottlePosition : 24|8@1+ (0.4,0) [0|100] "%"  Dashboard
+
+BO_ 512 VehicleMotion: 4 Brakes
+ SG_ VehicleSpeed : 7|16@0+ (0.01,0) [0|300] "km/h"  Dashboard
+ SG_ BrakePressed : 16|1@1+ (1,0) [0|1] ""  Dashboard
+
+BO_ 768 GearboxStatus: 2 Gearbox
+ SG_ GearSelector : 0|4@1+ (1,0) [0|3] ""  Dashboard
+ SG_ CurrentGear : 4|4@1+ (1,0) [0|6] ""  Dashboard
+
+BO_ 2566844672 BatteryStatus: 4 Engine
+ SG_ BatteryVoltage : 0|16@1+ (0.001,0) [0|20] "V"  Dashboard
+ SG_ BatteryCurrent : 16|16@1- (0.1,0) [-3000|3000] "A"  Dashboard
+
+CM_ "Fictional demo network. Not taken from any real vehicle.";
+CM_ SG_ 512 VehicleSpeed "Big-endian (Motorola) signal, the other signals are little-endian (Intel).";
+VAL_ 512 BrakePressed 0 "Released" 1 "Pressed" ;
+VAL_ 768 GearSelector 0 "Park" 1 "Reverse" 2 "Neutral" 3 "Drive" ;

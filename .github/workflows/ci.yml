@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest --cov=can_log_decoder --cov-report=term-missing
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t can-log-decoder .
+      - name: Decode the demo log in the container
+        run: |
+          mkdir output
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/data" can-log-decoder \
+            decode examples/demo.log --dbc examples/demo.dbc -o output/demo.csv
+          test "$(wc -l < output/demo.csv)" -eq 3361

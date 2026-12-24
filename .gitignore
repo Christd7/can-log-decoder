@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+/output/
+/*.csv
+/*.png
