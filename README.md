@@ -89,10 +89,6 @@ hand from the bit layout. `examples/generate_demo_log.py` creates the demo logs.
 - Reassembly of multi-frame messages (ISO-TP, as used by UDS diagnostics) is not included.
 - Tested with simulated data only, not with a log from a real vehicle.
 
-## How this project was made
-
-Developed with AI assistance: the code, tests and documentation were written with Claude (Anthropic).
-
 ## License
 
 [MIT](LICENSE)
